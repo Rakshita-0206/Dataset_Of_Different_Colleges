@@ -1,22 +1,40 @@
-# College Cutoff Data and Parsers
+# 🎓 KCET & COMEDK 2025 Engineering Cutoff Datasets
 
-This repository contains raw data, cleaned datasets, and Python scripts for parsing and processing engineering college cutoff data (like KCET and COMEDK). 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![pdfplumber](https://img.shields.io/badge/pdfplumber-PDF%20parsing-6C63FF?style=flat-square)
 
-## Contents
+Official engineering admission cutoffs in Karnataka are published only as long PDF tables, which are hard to search or analyse. This repo turns them into **clean, analysis-ready CSVs**, along with the parsers that produce them.
 
-- **`kcet.py`**: A Python script to extract and parse KCET engineering cutoff data from the official PDF documents.
-- **`parse_comedk.py`**: A Python script to parse COMEDK cutoff data.
-- **`kcet_2025_round1_cutoffs_cleaned.csv`**: The parsed and cleaned dataset of KCET 2025 Round 1 cutoffs.
-- **`comedk_2025_cutoffs_cleaned.csv`**: The parsed and cleaned dataset of COMEDK 2025 cutoffs.
-- **Raw PDFs**:
-  - `PROF_CODE_E_R_R1english.pdf`: The official KCET cutoff document.
-  - `comedk.pdf`: The official COMEDK cutoff document.
+## 📊 Datasets
 
-## How to run the parsers
+| File | Rows | Source | Columns |
+|---|---|---|---|
+| `kcet_2025_round1_cutoffs_cleaned.csv` | **18,850** | KEA KCET 2025, Round 1 | `exam_type, year, round, college_code, college_name, course_name, category, closing_rank` |
+| `comedk_2025_cutoffs_cleaned.csv` | **637** | COMEDK UGET 2025 | `exam_type, year, college_code, college_name, category, branch_code, branch_full_name, closing_rank` |
+| `comedk_2025_github_matched.csv` | 637 | COMEDK 2025, reshaped | Same layout as the JoSAA data (`Institute, Academic Program Name, Quota, Seat Type, Gender, Opening_R1, Closing_R1`) so it can plug into the [Disha](https://github.com/Rakshita-0206/jee-college-finder-utmt-) recommender |
 
-Make sure you have the required dependencies (like `pdfplumber` and `pandas`) installed, then you can run the scripts via:
+## ⚙️ Parsers
+
+- **`kcet.py`** reads the KEA PDF page by page with `pdfplumber`, detects college headers (`E001 …`), and maps closing ranks to the **24 KCET reservation categories** (1G, 2AG, GM, SCG, STG, …).
+- **`parse_comedk.py`** extracts the COMEDK rank matrix table by table, finds the header row on every page, and normalises college and branch names.
+
+Both clean the text with regex and write tidy long-format CSVs with Pandas.
+
+## 🚀 Run
 
 ```bash
+pip install pdfplumber pandas
 python kcet.py
 python parse_comedk.py
 ```
+
+Raw inputs: `PROF_CODE_E_R_R1english.pdf` (KCET) and `comedk.pdf` (COMEDK).
+
+## 💡 Use cases
+
+College predictors, cutoff trend analysis, branch/category comparisons, and counselling tools for Karnataka engineering aspirants.
+
+---
+
+**Rakshita K Biradar** · B.Tech CS, Sitare University · [GitHub](https://github.com/Rakshita-0206) · [LinkedIn](https://www.linkedin.com/in/rakshita-k-biradar-a218ab324)
